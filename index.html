@@ -33,10 +33,11 @@
       --qa:#5cc28a; --qb:#e0b84a; --qc:#ec8a4c; }
   }
   *{box-sizing:border-box}
+  h1,h2,.score,.stat{font-variant-numeric:lining-nums}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--paper);color:var(--ink);
     font:16px/1.65 "Inter","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
-  .wrap{max-width:900px;margin:0 auto;padding:0 22px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
   header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:10px}
   .brand{font-weight:700;letter-spacing:.02em;font-size:15px;white-space:nowrap}
   .brand span{color:var(--tide)}
@@ -46,6 +47,11 @@
   .lang button{background:none;border:0;padding:6px 14px;font:inherit;font-size:13px;color:var(--ink-2);cursor:pointer}
   .lang button.on{background:var(--ink);color:var(--paper)}
   .hero{padding:48px 0 36px;border-bottom:1px solid var(--line)}
+  @media (min-width:1000px){
+    .hero{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+    .hero .board{margin:0}
+    section .lead,.sub{max-width:720px}
+  }
   .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--tide);font-weight:600}
   h1{font-family:Georgia,"Times New Roman","Songti SC",serif;font-weight:700;font-size:clamp(38px,7vw,64px);line-height:1.05;margin:12px 0 16px}
   .sub{font-size:19px;color:var(--ink-2);max-width:640px}
@@ -53,26 +59,35 @@
   .issue{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:8px}
   .board .row{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
   .cn{color:var(--cn)} .us{color:var(--us)}
-  .score{font-family:Georgia,serif;font-size:clamp(48px,10vw,72px);line-height:1}
+  .score{font-family:"Inter","Helvetica Neue",Arial,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(48px,10vw,72px);line-height:1}
   .bar{height:14px;border-radius:999px;background:var(--line);margin:16px 0 12px;overflow:hidden;display:flex}
   .bar i{display:block;height:100%}
+  .share{display:inline-block;margin-top:14px;font-size:14px;font-weight:700;text-decoration:none;color:var(--paper);background:var(--ink);padding:9px 18px;border-radius:999px}
   .verdict{font-size:15px;color:var(--ink-2);margin:6px 0 0}
   .note{font-size:13px;color:var(--ink-3)}
   section{padding:48px 0;border-bottom:1px solid var(--line)}
   h2{font-family:Georgia,"Songti SC",serif;font-size:28px;margin:0 0 10px}
   .lead{color:var(--ink-2);margin:0 0 24px}
-  .dom{display:grid;grid-template-columns:150px 1fr 90px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+  .dom{display:grid;grid-template-columns:150px 1fr 120px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
   .dom .name{font-weight:600}
   .dom .name small{display:block;font-weight:400;color:var(--ink-3);font-size:12px}
-  .dom .mini{height:10px;border-radius:999px;overflow:hidden;display:flex;background:var(--line)}
+  .dom .mini{position:relative;height:12px;border-radius:999px;overflow:hidden;display:flex;background:var(--line)}
+  .dom .mini::after{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:var(--paper);transform:translateX(-1px)}
   .dom .mini i{display:block;height:100%}
-  .dom .num{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+  .dom .num{text-align:right;font-variant-numeric:tabular-nums;font-size:18px;font-weight:800;line-height:1.2}
+  .dom .num small{display:block;font-size:11px;font-weight:600;color:var(--ink-3)}
   .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
   table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
   th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
   th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600;background:var(--paper)}
   td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   td.src{color:var(--ink-3);font-size:12.5px;max-width:280px}
+  tr.grp td{font-weight:700;background:var(--paper)}
+  .gm{font-weight:600;font-size:13px;color:var(--ink-3)}
+  td.src a{color:var(--tide);text-decoration:none;font-weight:600}
+  td.src a:hover{text-decoration:underline}
+  .sh{display:inline-block;min-width:36px;text-align:center;font-weight:700;padding:2px 6px;border-radius:6px;color:#fff}
+  .shc{background:var(--cn)} .shu{background:var(--us)}
   .q{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff}
   .qA{background:var(--qa)} .qB{background:var(--qb)} .qC{background:var(--qc)}
   .formula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tide);border-radius:10px;padding:16px 18px;margin:14px 0;font:14px/1.8 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
@@ -80,10 +95,16 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
   .card h3{margin:0 0 6px;font-size:16px}
   .card p{margin:0;color:var(--ink-2);font-size:15px}
-  .stat{font-family:Georgia,serif;font-size:30px;font-weight:700;margin:4px 0}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media (max-width:640px){.grid2{grid-template-columns:1fr}}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;margin-bottom:8px}
+  .tcn{background:color-mix(in srgb,var(--cn) 15%,transparent);color:var(--cn)}
+  .tus{background:color-mix(in srgb,var(--us) 15%,transparent);color:var(--us)}
+  .tneu{background:var(--line);color:var(--ink-2)}
+  .stat{font-family:"Inter","Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:26px;white-space:nowrap;font-weight:700;margin:4px 0}
   ul.log{list-style:none;padding:0;margin:0}
   ul.log li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
-  ul.log b{display:inline-block;min-width:150px}
+  ul.log b{display:block;margin-bottom:2px}
   ul.log span.why{display:block;color:var(--ink-3);font-size:13px;margin-top:2px}
   .btn{display:inline-block;margin-top:6px;font-weight:600;text-decoration:none;color:var(--paper);background:var(--ink);padding:10px 18px;border-radius:999px;font-size:14px}
   footer{padding:36px 0 60px;color:var(--ink-3);font-size:14px}
@@ -118,12 +139,14 @@
   </header>
 
   <div class="hero">
+    <div class="hero-text">
     <div class="eyebrow"><span data-en>US vs China AI, measured</span><span data-zh>中美 AI 实力对比</span></div>
     <h1><span data-en>Pacific AI Index</span><span data-zh>太平洋 AI 指数</span></h1>
     <p class="sub">
       <span data-en>One number for the AI race across the Pacific. Six domains, 17 sourced indicators, and a formula anyone can check.</span>
       <span data-zh>用一个数字看懂太平洋两岸的 AI 竞赛。六个领域、17 项有来源的指标、人人可验证的公式。</span>
     </p>
+    </div>
 
     <div class="board" aria-label="Issue 1 reading">
       <div class="issue"><span data-en>Issue #1 · Q4 2026</span><span data-zh>第 1 期 · 2026 年第四季度</span></div>
@@ -145,12 +168,13 @@
         <span data-zh>只用公开数据为 40.3 · 计入走私芯片估算为 40.8 · 在任何合理的权重下，美国都领先约 10～29 分。</span>
         <br><span data-en>Last updated: </span><span data-zh>最后更新：</span><time datetime="2026-11-29">2026-11-29</time>
       </div>
+      <a class="share" target="_blank" rel="noopener" href="https://x.com/intent/post?text=Pacific%20AI%20Index%20%231%3A%20China%2040%20%3A%20US%2060.%20The%20US%20leads%20on%20chips%20and%20capital%2C%20China%20on%20power.%20Every%20number%20sourced%3A&url=https%3A%2F%2Fpacificaiindex.com&via=PacificAIIndex"><span data-en>Share on 𝕏</span><span data-zh>分享到 𝕏</span></a>
     </div>
   </div>
 
   <section id="domains">
     <h2><span data-en>Six domains</span><span data-zh>六个领域</span></h2>
-    <p class="lead"><span data-en>China's share of each domain (0–100; 50 = parity). Weights are fixed for at least one year.</span><span data-zh>每个领域里中国所占的份额（0～100，50 代表持平）。权重至少一年不变。</span></p>
+    <p class="lead"><span data-en>China's share of each domain (0–100). The white line marks parity (50). Weights are fixed for at least one year.</span><span data-zh>每个领域里中国所占的份额（0～100），中间的白线代表持平（50）。权重至少一年不变。</span></p>
     <div id="domlist"></div>
   </section>
 
@@ -164,7 +188,7 @@
         <th style="text-align:right"><span data-en>US</span><span data-zh>美国</span></th>
         <th style="text-align:right"><span data-en>China share</span><span data-zh>中国份额</span></th>
         <th><span data-en>Grade</span><span data-zh>质量</span></th>
-        <th><span data-en>Source · date</span><span data-zh>来源 · 日期</span></th>
+        <th><span data-en>Source (click to verify) · date</span><span data-zh>来源（点击核对）· 日期</span></th>
       </tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
@@ -173,7 +197,10 @@
 
   <section id="formula">
     <h2><span data-en>The formula</span><span data-zh>计算公式</span></h2>
-    <p class="lead"><span data-en>Each indicator becomes China's share on a 0–1 scale, where 0.5 means parity.</span><span data-zh>每个指标先换算成中国的得分（0～1），0.5 代表持平。</span></p>
+    <p class="lead"><span data-en>Each indicator becomes China's share on a 0–1 scale, where 0.5 means parity. One example:</span><span data-zh>每个指标先换算成中国的得分（0～1），0.5 代表持平。举个例子：</span></p>
+    <div class="card example"><h3><span data-en>Example · added electricity demand in 2025</span><span data-zh>算例 · 2025 年新增用电量</span></h3>
+      <p><span data-en>China +503 TWh, US +131 TWh → China's share = 503 ÷ (503 + 131) = 0.79 → shown as <b class="cn">79</b> : <b class="us">21</b>.</span><span data-zh>中国 +503 TWh，美国 +131 TWh → 中国得分 = 503 ÷ (503 + 131) = 0.79 → 展示为 <b class="cn">79</b> : <b class="us">21</b>。</span></p>
+      <p style="margin-top:6px"><span data-en>Indicators are averaged into domain scores, and domains into the index, using the weights above.</span><span data-zh>各项指标按权重加总成领域分，各领域再按权重加总成总分。</span></p></div>
 <div class="formula"><span data-en>Higher is better:   s = CN / (CN + US)
 Lower is better:    s = US / (CN + US)
 Leaderboard Elo:    s = 1 / (1 + 10^((US − CN) / 400))
@@ -191,11 +218,11 @@ Displayed as   China 100·T  :  US 100·(1 − T)</span><span data-zh>越大越�
 
   <section id="robust">
     <h2><span data-en>How robust is it?</span><span data-zh>结论稳不稳？</span></h2>
-    <p class="lead"><span data-en>Weights are a judgement call, so we stress-tested them.</span><span data-zh>权重是人定的，所以我们做了压力测试。</span></p>
+    <p class="lead"><span data-en><b>Whatever reasonable weights you pick, the US stays ahead.</b> Weights are a judgement call, so we stress-tested them (China : US).</span><span data-zh><b>无论权重怎么调，美国都保持领先。</b>权重是人定的，所以我们做了压力测试（中国 : 美国）。</span></p>
     <div class="grid">
-      <div class="card"><div class="stat">38–42</div><p><span data-en>China's score when any single domain weight moves ±5 points.</span><span data-zh>任一领域权重上下调 5 个百分点时，中国的得分范围。</span></p></div>
-      <div class="card"><div class="stat">36–45</div><p><span data-en>90% range across 100,000 random weightings (each weight ±50%).</span><span data-zh>所有权重随机浮动 ±50%、模拟 10 万次的 90% 区间。</span></p></div>
-      <div class="card"><div class="stat">40</div><p><span data-en>China's score if all six domains are weighted equally.</span><span data-zh>六个领域等权时中国的得分。</span></p></div>
+      <div class="card"><div class="stat"><span class="cn">38–42</span> : <span class="us">58–62</span></div><p><span data-en>Any single domain weight moved ±5 points.</span><span data-zh>任一领域权重上下调 5 个百分点。</span></p></div>
+      <div class="card"><div class="stat"><span class="cn">36–45</span> : <span class="us">55–64</span></div><p><span data-en>90% range across 100,000 random weightings (each weight ±50%).</span><span data-zh>所有权重随机浮动 ±50%、模拟 10 万次的 90% 区间。</span></p></div>
+      <div class="card"><div class="stat"><span class="cn">40</span> : <span class="us">60</span></div><p><span data-en>All six domains weighted equally — the same result as the headline.</span><span data-zh>六个领域等权时，结果和主比分一致。</span></p></div>
     </div>
   </section>
 
@@ -203,35 +230,49 @@ Displayed as   China 100·T  :  US 100·(1 − T)</span><span data-zh>越大越�
     <h2><span data-en>Quarterly index, weekly scoreboard</span><span data-zh>季度指数 + 每周比分</span></h2>
     <div class="grid">
       <div class="card"><h3><span data-en>Quarterly: Pacific AI Index</span><span data-zh>每季度：太平洋 AI 指数</span></h3>
-        <p><span data-en>Most sources update yearly or quarterly, so the index does too. It measures accumulated strength.</span><span data-zh>大部分数据源按年或按季度更新，指数也按季度更新，衡量存量实力。</span></p></div>
+        <p><span data-en>Most sources update yearly or quarterly, so the index does too. It measures accumulated strength.</span><span data-zh>大部分数据源按年或按季度更新，指数也按季度更新，衡量存量实力。</span></p>
+        <p style="margin-top:8px"><b><span data-en>Next issue: March 2027</span><span data-zh>下期发布：2027 年 3 月</span></b></p></div>
       <div class="card"><h3><span data-en>Weekly: US–China AI Scoreboard</span><span data-zh>每周：中美 AI 比分</span></h3>
-        <p><span data-en>Scores the week's progress: major breakthrough 3, important deal or policy 2, routine progress 1. The higher side wins each domain; a gap of 1 or less is a draw.</span><span data-zh>衡量本周进展：重大突破 3 分，重要融资、订单或政策 2 分，一般进展 1 分。每个领域分高者得 1 分，分差 ≤ 1 算平局。</span></p></div>
+        <p><span data-en>Scores the week's progress: major breakthrough 3, important deal or policy 2, routine progress 1. The higher side wins each domain; a gap of 1 or less is a draw.</span><span data-zh>衡量本周进展：重大突破 3 分，重要融资、订单或政策 2 分，一般进展 1 分。每个领域分高者得 1 分，分差 ≤ 1 算平局。</span></p>
+        <p style="margin-top:8px"><b><a href="https://x.com/PacificAIIndex" style="color:var(--tide)" rel="noopener"><span data-en>Every Sunday on 𝕏 →</span><span data-zh>每周日发布在 𝕏 →</span></a></b></p></div>
     </div>
   </section>
 
   <section id="limits">
-    <h2><span data-en>What we can't see</span><span data-zh>局限与未纳入的部分</span></h2>
-    <div class="grid">
-      <div class="card"><h3><span data-en>Smuggled chips</span><span data-zh>走私芯片</span></h3>
-        <p><span data-en>No public count exists. We score compute twice — public data only, and with Epoch AI's median smuggling estimate — and show both.</span><span data-zh>没有公开统计。算力按两种口径计算：只用公开数据，以及加上 Epoch AI 的走私估算中位数，两个结果都公布。</span></p></div>
-      <div class="card"><h3><span data-en>Different time stamps</span><span data-zh>数据日期不一致</span></h3>
-        <p><span data-en>Sources publish on different schedules. Each indicator shows its own date; we use the latest available.</span><span data-zh>各数据源的发布时间不同。每项指标都标明了日期，我们使用能拿到的最新数据。</span></p></div>
-      <div class="card"><h3><span data-en>Totals, not per capita</span><span data-zh>按总量，不按人均</span></h3>
-        <p><span data-en>The index compares national capacity, not efficiency per person.</span><span data-zh>指数比较的是国家总体实力，不是人均效率。</span></p></div>
-      <div class="card"><h3><span data-en>Left out on purpose</span><span data-zh>有意不纳入</span></h3>
-        <p><span data-en>Policy quality and military AI can't be measured objectively with public data, so they are excluded.</span><span data-zh>政策优劣和军事 AI 无法用公开数据客观衡量，因此不纳入。</span></p></div>
+    <h2><span data-en>Known biases, and which way they cut</span><span data-zh>已知偏差，以及偏向哪一方</span></h2>
+    <p class="lead"><span data-en>No index is neutral by accident. Here is every bias we know of, and whom it favours.</span><span data-zh>指数不会天然中立。下面是我们知道的每一处偏差，以及它对哪一方有利。</span></p>
+    <div class="grid2">
+      <div class="card"><span class="tag tcn"><span data-en>Favours China</span><span data-zh>偏向中国</span></span><h3><span data-en>OpenRouter usage</span><span data-zh>OpenRouter 调用量</span></h3>
+        <p><span data-en>One API gateway whose users prefer cheap open models. Enterprise cloud traffic (Azure, AWS, Google) is invisible.</span><span data-zh>只是一个 API 网关，用户偏好便宜的开源模型；微软、亚马逊、Google 云上的企业调用量看不到。</span></p></div>
+      <div class="card"><span class="tag tus"><span data-en>Favours the US</span><span data-zh>偏向美国</span></span><h3><span data-en>Private investment</span><span data-zh>私人投资</span></h3>
+        <p><span data-en>Excludes Chinese government guidance funds, which Stanford notes put an estimated $184bn into AI firms from 2000 to 2023.</span><span data-zh>没有计入中国的政府引导基金。斯坦福指出，2000 至 2023 年间这类基金向 AI 企业投入了约 1840 亿美元。</span></p></div>
+      <div class="card"><span class="tag tus"><span data-en>Favours the US</span><span data-zh>偏向美国</span></span><h3><span data-en>Smuggled chips</span><span data-zh>走私芯片</span></h3>
+        <p><span data-en>No public count exists. The headline uses public data only; the estimate-adjusted score (40.8) is shown alongside.</span><span data-zh>没有公开统计。主比分只用公开数据，计入走私估算的结果（40.8）同时公布。</span></p></div>
+      <div class="card"><span class="tag tus"><span data-en>Favours the US</span><span data-zh>偏向美国</span></span><h3><span data-en>Leaders only</span><span data-zh>只算龙头</span></h3>
+        <p><span data-en>Chip output counts Huawei only (not Cambricon); driverless data counts Apollo Go only (not Pony.ai or WeRide). China capex annualises Q3, usually a lighter quarter than Q4.</span><span data-zh>芯片产能只算华为，没算寒武纪；无人驾驶只算萝卜快跑，没算小马智行、文远知行；中国的资本开支用第三季度年化，而第四季度通常投入更多。</span></p></div>
+      <div class="card"><span class="tag tneu"><span data-en>Either way</span><span data-zh>方向不定</span></span><h3><span data-en>Different time stamps</span><span data-zh>数据日期不一致</span></h3>
+        <p><span data-en>Sources publish on different schedules, from 2025 annual data to November 2026. Each indicator shows its own date.</span><span data-zh>各数据源的发布时间不同，从 2025 年的年度数据到 2026 年 11 月都有。每项指标都标明了日期。</span></p></div>
+      <div class="card"><span class="tag tneu"><span data-en>By design</span><span data-zh>有意为之</span></span><h3><span data-en>Totals, and what's left out</span><span data-zh>按总量计算，部分领域不纳入</span></h3>
+        <p><span data-en>National totals, not per capita. Policy quality and military AI can't be measured objectively with public data, so they are excluded.</span><span data-zh>按国家总量，不按人均。政策优劣和军事 AI 无法用公开数据客观衡量，因此不纳入。</span></p></div>
     </div>
   </section>
 
   <section id="others">
     <h2><span data-en>The other Pacific players</span><span data-zh>太平洋的其他玩家</span></h2>
-    <p class="lead"><span data-en>Japan and South Korea are not scored, but they hold choke points both sides depend on: Korea in high-bandwidth memory (HBM), the bottleneck behind China's chip output, and Japan in chipmaking materials and equipment. We track which way they lean.</span><span data-zh>日本和韩国不参与打分，但它们握着中美双方都依赖的关键环节：韩国掌握高带宽内存（HBM），这正是卡住中国芯片产能的瓶颈；日本掌握半导体材料和设备。我们持续追踪它们的选边动向。</span></p>
+    <p class="lead"><span data-en>Japan and South Korea are not scored, but both sides depend on choke points they hold. We track which way they lean in our weekly posts.</span><span data-zh>日本和韩国不参与打分，但中美双方都依赖它们握着的关键环节。我们在每周的帖子里追踪它们的选边动向。</span></p>
+    <div class="grid2">
+      <div class="card"><h3><span data-en>South Korea · memory</span><span data-zh>韩国 · 内存</span></h3>
+        <p><span data-en>SK Hynix and Samsung make most of the world's high-bandwidth memory (HBM), the part that limits how many AI chips Huawei can build.</span><span data-zh>SK 海力士和三星生产全球大部分高带宽内存（HBM），而 HBM 正是限制华为 AI 芯片产量的瓶颈。</span></p></div>
+      <div class="card"><h3><span data-en>Japan · materials &amp; tools</span><span data-zh>日本 · 材料与设备</span></h3>
+        <p><span data-en>Photoresists, wafers and chipmaking equipment from Japanese firms are used in most advanced fabs, on both sides of the Pacific.</span><span data-zh>日本企业的光刻胶、晶圆和半导体设备，被太平洋两岸大多数先进晶圆厂使用。</span></p></div>
+    </div>
   </section>
 
-  <section id="changelog">
-    <h2><span data-en>Method changelog</span><span data-zh>方法更新记录</span></h2>
-    <p class="lead"><span data-en>Every change to the method is logged here, with the reason.</span><span data-zh>方法的每一处修改都记录在这里，并写明原因。</span></p>
+  <section id="design">
+    <h2><span data-en>Design notes: why it's built this way</span><span data-zh>设计说明：为什么这样算</span></h2>
+    <p class="lead"><span data-en>The choices behind the method, and the reason for each.</span><span data-zh>方法背后的每个取舍，以及理由。</span></p>
     <ul class="log" id="log"></ul>
+    <p class="note" style="margin-top:14px"><span data-en>Any change to the method after Issue #1 will be logged here with its date and reason.</span><span data-zh>首期发布后的方法变更，将在这里记录日期和原因。</span></p>
   </section>
 
   <section id="principles">
@@ -239,14 +280,16 @@ Displayed as   China 100·T  :  US 100·(1 − T)</span><span data-zh>越大越�
     <div class="grid">
       <div class="card"><h3><span data-en>Every number sourced</span><span data-zh>每个数字有来源</span></h3><p><span data-en>Source, date and quality grade for each figure. Independently fact-checked before publishing.</span><span data-zh>每个数字都标明来源、日期和质量等级，发布前经过独立核查。</span></p></div>
       <div class="card"><h3><span data-en>Numbers, not verdicts</span><span data-zh>只给数字，不下结论</span></h3><p><span data-en>No "crushing" or "total defeat". Readers judge for themselves.</span><span data-zh>不用“碾压”“完败”这类词，让读者自己判断。</span></p></div>
-      <div class="card"><h3><span data-en>Open to challenge</span><span data-zh>欢迎挑错</span></h3><p><span data-en>Spot a better source or an error? Tell us on X and we'll correct it publicly.</span><span data-zh>发现更好的数据或错误，欢迎在 X 上指出，我们会公开更正。</span></p></div>
+      <div class="card"><h3><span data-en>Open to challenge</span><span data-zh>欢迎挑错</span></h3><p><span data-en>Spot a better source or an error? Tell us on X and we'll correct it publicly.</span><span data-zh>发现更好的数据或错误，欢迎在 X 上指出，我们会公开更正。</span></p>
+        <p style="margin-top:8px"><b><a href="https://x.com/intent/post?text=%40PacificAIIndex%20" target="_blank" rel="noopener" style="color:var(--tide)"><span data-en>Report an error →</span><span data-zh>提交错误 →</span></a></b></p></div>
     </div>
   </section>
 
   <footer>
-    <span data-en>Made by Will · Pacific AI — ex-Beijing fintech, now in Los Angeles.</span>
-    <span data-zh>Will · Pacific AI 出品 —— 原北京金融科技人，现居洛杉矶。</span>
-    <br><a href="https://x.com/PacificAIIndex" rel="noopener">X @PacificAIIndex</a> · pacificaiindex.com
+    <p style="margin:0 0 10px"><span data-en>Independent project, not affiliated with any company or government mentioned. Not investment advice.</span><span data-zh>独立项目，与文中提到的任何公司或政府无关联。不构成投资建议。</span></p>
+    <p style="margin:0 0 10px"><span data-en>Data licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> — free to reuse with credit to "Pacific AI Index". </span><span data-zh>数据采用 <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> 协议，注明“太平洋 AI 指数”即可免费引用。</span><a href="/data.csv" download><span data-en>Download CSV</span><span data-zh>下载 CSV</span></a></p>
+    <p style="margin:0"><span data-en>Made by Will · Pacific AI — ex-Beijing fintech, now in Los Angeles.</span><span data-zh>Will · Pacific AI 出品 —— 原北京金融科技人，现居洛杉矶。</span>
+    <br><a href="https://x.com/PacificAIIndex" rel="noopener">𝕏 @PacificAIIndex</a> · pacificaiindex.com · © 2026</p>
   </footer>
 </div>
 <script>
@@ -259,37 +302,36 @@ Displayed as   China 100·T  :  US 100·(1 − T)</span><span data-zh>越大越�
     {en:"Talent & capital",zh:"人才与资本",w:15,s:29.2}
   ];
   var ROWS=[
-    ["Models","模型"],
-    ["Best model, Arena text Elo (blind votes)","最强模型 Arena 文本榜 Elo（人工盲评）","1487","1526","44","A","arena.ai · Kimi K3 vs Gemini 4 Carbon · 2026-11-18"],
-    ["Artificial Analysis Intelligence Index v5","Artificial Analysis 智能指数 v5","47","65","42","A","Artificial Analysis · Kimi K3.1 Pro vs Claude Fable 5.2 · 2026-11"],
-    ["OpenRouter weekly tokens (trillion)","OpenRouter 每周 token 用量（万亿）","62.2","14.2","81","B","OpenRouter week of Sep 21–27, via China Daily/CGTN; one gateway only · 2026-09"],
-    ["Relative API price (US = 1, lower is better)","API 相对价格（美国=1，越低越好）","0.25","1","80","C","OpenRouter to CNBC: 60–90% cheaper, midpoint · 2026-07"],
-    ["Compute hardware","算力硬件"],
-    ["Best volume-shipping chip (H100-equivalents)","量产最强芯片（H100 当量）","0.5","2.27","18","B","Epoch AI (Ascend 950); SemiAnalysis (B300) · 2026"],
-    ["Annual AI compute output (Nvidia = 100)","年产 AI 算力（英伟达=100）","<4","100","4","B","Epoch AI, Huawei vs Nvidia · 2026-09"],
-    ["Cumulative AI compute share since 2022 (%)","2022 年以来累计 AI 算力份额（%）","9.6","72.2","12","B","Epoch AI chip imports data · 2026 Q2"],
-    ["…incl. smuggling estimate (alternative)","……计入走私估算（替代口径）","14.4","72.2","17","C","Epoch AI median 660k H100e, 90% CI 290k–1.6M · 2025"],
-    ["Data centers","数据中心"],
-    ["Operational data center capacity (GW)","在运数据中心容量（GW）","24","56","30","B","SemiAnalysis; US = end-2026 projection · 2026-10"],
-    ["Capex of leading firms ($bn)","头部厂商资本开支（十亿美元）","104","730","12","B","Company Q3 filings; China annualised + ByteDance budget · 2026 Q3"],
-    ["Power","电力"],
-    ["Added electricity demand (TWh)","新增用电量（TWh）","503","131","79","A","Ember Global Electricity Review 2026 · 2025"],
-    ["Data center power price (¢/kWh, lower is better)","数据中心电价（美分/度，越低越好）","3","8","73","C","WSJ: China PPAs vs northern Virginia · 2026"],
-    ["Physical AI","物理 AI"],
-    ["Humanoid robot shipments (units)","人形机器人出货量（台）","18,500","≤600","97","B","Smart Analytics Global; US = all non-Chinese vendors · 2026 H1"],
-    ["Fully driverless miles (millions)","全无人驾驶累计里程（百万英里）","149","300","33","B","Baidu Q2; Alphabet Q3; leaders only · 2026"],
-    ["Fully driverless rides per week (10k)","全无人驾驶每周订单（万单）","7.7","50","13","B","Apollo Go Q2; Waymo · 2026"],
-    ["Talent & capital","人才与资本"],
-    ["Elite AI researchers by workplace (%)","顶尖 AI 研究员工作地占比（%）","40.6","34.2","54","A","Carnegie China, NeurIPS 2025 authors · 2025"],
-    ["Private AI investment ($bn)","私人 AI 投资（十亿美元）","12.4","285.9","4","A","Stanford AI Index 2026; understates China · 2025"]
+    {h:0},
+    {en:"Best model, Arena text Elo (blind votes)",zh:"最强模型 Arena 文本榜 Elo（人工盲评）",c:"1487",u:"1526",s:44,q:"A",se:"Arena · Kimi K3 vs Gemini 4 Carbon",sz:"Arena 排行榜 · Kimi K3 对比 Gemini 4 Carbon",d:"2026-11-18",l:[["arena.ai","https://arena.ai/leaderboard/text"]]},
+    {en:"Artificial Analysis Intelligence Index v5",zh:"Artificial Analysis 智能指数 v5",c:"47",u:"65",s:42,q:"A",se:"Kimi K3.1 Pro vs Claude Fable 5.2",sz:"Kimi K3.1 Pro 对比 Claude Fable 5.2",d:"2026-11",l:[["Artificial Analysis","https://artificialanalysis.ai/models/kimi-k3-1-pro"]]},
+    {en:"OpenRouter weekly tokens (trillion)",zh:"OpenRouter 每周 token 用量（万亿）",c:"62.2",u:"14.2",s:81,q:"B",se:"Week of Sep 21–27; one gateway only",sz:"9 月 21–27 日当周；仅代表这一个网关",d:"2026-09",l:[["OpenRouter","https://openrouter.ai/rankings"]]},
+    {en:"Relative API price (US = 1, lower is better)",zh:"API 相对价格（美国=1，越低越好）",c:"0.25",u:"1",s:80,q:"C",se:"OpenRouter to CNBC: 60–90% cheaper, midpoint",sz:"OpenRouter 对 CNBC 表示便宜 60–90%，取中值",d:"2026-07",l:[["The Decoder","https://the-decoder.com/chinese-ai-models-regularly-pass-30-percent-on-openrouter-as-cost-gap-widens/"]]},
+    {h:1},
+    {en:"Best volume-shipping chip (H100-equivalents)",zh:"量产最强芯片（H100 当量）",c:"0.5",u:"2.27",s:18,q:"B",se:"Ascend 950 vs B300",sz:"昇腾 950 对比 B300",d:"2026",l:[["Epoch AI","https://epoch.ai/publications/huaweis-roadmap-to-2031"],["SemiAnalysis","https://inferencex.semianalysis.com/chips/b300"]]},
+    {en:"Annual AI compute output (Nvidia = 100)",zh:"年产 AI 算力（英伟达=100）",c:"<4",u:"100",s:4,q:"B",se:"Huawei vs Nvidia",sz:"华为对比英伟达",d:"2026-09",l:[["Epoch AI","https://epoch.ai/publications/huaweis-roadmap-to-2031"]]},
+    {en:"Cumulative AI compute share since 2022 (%)",zh:"2022 年以来累计 AI 算力份额（%）",c:"9.6",u:"72.2",s:12,q:"B",se:"AI chip imports data",sz:"AI 芯片进口数据",d:"2026 Q2",l:[["Epoch AI","https://epoch.ai/data/ai-chip-imports-documentation/methodology"]]},
+    {en:"…incl. smuggling estimate (alternative)",zh:"……计入走私估算（替代口径）",c:"14.4",u:"72.2",s:17,q:"C",se:"Median 660k H100e, 90% CI 290k–1.6M",sz:"中位数 66 万 H100e，90% 区间 29 万–160 万",d:"2025",l:[["Epoch AI","https://epoch.ai/publications/chip-smuggling"]]},
+    {h:2},
+    {en:"Operational data center capacity (GW)",zh:"在运数据中心容量（GW）",c:"24",u:"56",s:30,q:"B",se:"US figure is an end-2026 projection",sz:"美国为 2026 年底预测值",d:"2026-10",l:[["SemiAnalysis","https://semianalysis.com/china-datacenter-model/"]]},
+    {en:"Capex of leading firms ($bn)",zh:"头部厂商资本开支（十亿美元）",c:"104",u:"730",s:12,q:"B",se:"Q3 filings; China annualised + ByteDance budget",sz:"Q3 财报；中国为年化估算加字节预算",d:"2026 Q3",l:[["Tech Insider","https://tech-insider.org/big-tech-720-billion-data-center-spending-free-cash-flow-2026/"],["SCMP","https://scmp.com/tech/article/3352906/bytedance-raises-2026-capex-least-25-amid-ai-boom-rising-memory-costs-sources-say"]]},
+    {h:3},
+    {en:"Added electricity demand (TWh)",zh:"新增用电量（TWh）",c:"503",u:"131",s:79,q:"A",se:"Global Electricity Review 2026",sz:"全球电力评论 2026",d:"2025",l:[["Ember","https://ember-energy.org/latest-insights/global-electricity-review-2026/electricity-demand-and-supply-trends/"]]},
+    {en:"Data center power price (¢/kWh, lower is better)",zh:"数据中心电价（美分/度，越低越好）",c:"3",u:"8",s:73,q:"C",se:"WSJ: China PPAs vs northern Virginia",sz:"华尔街日报：中国长期购电价对比北弗吉尼亚",d:"2026",l:[["China Daily","https://www.chinadaily.com.cn/a/202603/03/WS69a64415a310d6866eb3b495.html"]]},
+    {h:4},
+    {en:"Humanoid robot shipments (units)",zh:"人形机器人出货量（台）",c:"18,500",u:"≤600",s:97,q:"B",se:"Smart Analytics Global; US = all non-Chinese vendors",sz:"Smart Analytics Global；美方为所有非中国厂商",d:"2026 H1",l:[["TechNode","https://technode.com/2026/08/11/chinese-makers-accounted-for-more-than-97-of-global-humanoid-robot-shipments-in-h1-2026/"]]},
+    {en:"Fully driverless miles (millions)",zh:"全无人驾驶累计里程（百万英里）",c:"149",u:"300",s:33,q:"B",se:"Apollo Go vs Waymo; leaders only",sz:"萝卜快跑对比 Waymo；只算龙头",d:"2026",l:[["Baidu","https://baidu.gcs-web.com/node/14731/pdf"],["Alphabet","https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/"]]},
+    {en:"Fully driverless rides per week (10k)",zh:"全无人驾驶每周订单（万单）",c:"7.7",u:"50",s:13,q:"B",se:"Apollo Go Q2 vs Waymo",sz:"萝卜快跑 Q2 对比 Waymo",d:"2026",l:[["Nasdaq","https://www.nasdaq.com/articles/baidu-q2-earnings-call-highlights"],["TechCrunch","https://techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/"]]},
+    {h:5},
+    {en:"Elite AI researchers by workplace (%)",zh:"顶尖 AI 研究员工作地占比（%）",c:"40.6",u:"34.2",s:54,q:"A",se:"NeurIPS 2025 authors (n≈10,280)",sz:"NeurIPS 2025 作者（约 10,280 人）",d:"2025",l:[["Carnegie","https://carnegieendowment.org/china/features/whos-ahead-in-the-global-ai-talent-race"]]},
+    {en:"Private AI investment ($bn)",zh:"私人 AI 投资（十亿美元）",c:"12.4",u:"285.9",s:4,q:"A",se:"Excludes government guidance funds",sz:"未计入政府引导基金",d:"2025",l:[["Stanford AI Index","https://hai.stanford.edu/ai-index/2026-ai-index-report"]]}
   ];
   var LOG=[
-    ["Models","模型","Capability now 60% (Arena + Artificial Analysis), usage and price 20% each.","能力占 60%（Arena + Artificial Analysis），调用量和价格各 20%。","OpenRouter is one gateway that skews to open models; one leaderboard alone is unstable.","OpenRouter 只是一个网关，偏向开源模型；单一榜单不稳定。"],
-    ["Compute","算力","Compare volume-shipping chips in H100-equivalents, plus output and installed base.","改为比较量产芯片（H100 当量），并加入产能和存量。","Same rule for both sides; no cherry-picked specs.","双方用同一规则，避免挑选参数。"],
-    ["Power","电力","Use added electricity (TWh) instead of nameplate capacity (GW).","用新增用电量（TWh）替代装机容量（GW）。","1 GW of solar and 1 GW of nuclear produce very different energy.","1GW 光伏和 1GW 核电的发电量差别很大。"],
-    ["Physical AI","物理 AI","Renamed from Robotics; industrial robots and price removed; driverless taxis added.","原“机器人”领域改名；删除工业机器人和售价，加入无人驾驶出租车。","Industrial robots measure factory automation, not AI.","工业机器人衡量的是制造业自动化，不是 AI 能力。"],
-    ["Talent & capital","人才与资本","New sixth domain (15%).","新增第六个领域（15%）。","Talent and startup capital drive everything else.","人才和创业资本是其他一切的源头。"],
-    ["Fact-check","独立核查","Seven figures corrected after an independent source check (dates, attribution, stale or cherry-picked quarters).","独立核查后修正了 7 处数据（日期、出处、过时或挑选的季度数据）。","Accuracy over convenience.","准确比方便更重要。"]
+    ["Models","模型","Capability counts for 60% (Arena + Artificial Analysis); usage and price 20% each.","能力占 60%（Arena + Artificial Analysis），调用量和价格各占 20%。","OpenRouter is one gateway that skews to open models, and any single leaderboard is unstable.","OpenRouter 只是一个网关，偏向开源模型；只看单一榜单也不稳定。"],
+    ["Compute","算力","Compares chips that actually ship in volume (in H100-equivalents), plus output and installed base, not launch-day specs.","比较已经量产交付的芯片（换算成 H100 当量），再加上产能和存量，而不是发布会上的参数。","Same rule for both sides; no cherry-picked specs.","双方用同一规则，避免挑选对某一方有利的参数。"],
+    ["Power","电力","Uses added electricity (TWh), not nameplate capacity (GW).","用新增用电量（TWh），不用装机容量（GW）。","1 GW of solar and 1 GW of nuclear produce very different amounts of energy.","1GW 光伏和 1GW 核电的发电量差别很大。"],
+    ["Physical AI","物理 AI","Counts humanoid robots and fully driverless robotaxis; excludes industrial robots.","只算人形机器人和全无人驾驶出租车，不含工业机器人。","Industrial robots measure factory automation, not AI capability.","工业机器人衡量的是制造业自动化，不是 AI 能力。"],
+    ["Talent & capital","人才与资本","Talent and private investment together count for 15%.","人才和私人投资合计占 15%。","Talent and startup capital drive everything else.","人才和创业资本是其他一切的源头。"]
   ];
   function pct(v){return v.toFixed(0)}
   function render(lang){
@@ -297,14 +339,17 @@ Displayed as   China 100·T  :  US 100·(1 − T)</span><span data-zh>越大越�
     document.getElementById('domlist').innerHTML=DOMAINS.map(function(d){
       return '<div class="dom"><div class="name">'+(zh?d.zh:d.en)+'<small>'+(zh?'权重 ':'weight ')+d.w+'%</small></div>'+
         '<div class="mini"><i style="width:'+d.s+'%;background:var(--cn)"></i><i style="width:'+(100-d.s)+'%;background:var(--us)"></i></div>'+
-        '<div class="num"><span class="cn">'+pct(d.s)+'</span> : <span class="us">'+pct(100-d.s)+'</span></div></div>';
+        '<div class="num"><span class="cn">'+pct(d.s)+'</span> : <span class="us">'+pct(100-d.s)+'</span><small>'+(d.s>=50?(zh?'中国领先':'China leads'):(zh?'美国领先':'US leads'))+'</small></div></div>';
     }).join('');
     document.getElementById('rows').innerHTML=ROWS.map(function(r){
-      if(r.length===2) return '<tr><td colspan="6" style="font-weight:700;background:var(--paper)">'+(zh?r[1]:r[0])+'</td></tr>';
-      return '<tr><td>'+(zh?r[1]:r[0])+'</td><td class="n cn">'+r[2]+'</td><td class="n us">'+r[3]+'</td><td class="n">'+r[4]+'</td><td><span class="q q'+r[5]+'">'+r[5]+'</span></td><td class="src">'+r[6]+'</td></tr>';
+      if(r.h!==undefined){var d=DOMAINS[r.h];
+        return '<tr class="grp"><td colspan="6">'+(zh?d.zh:d.en)+' <span class="gm">· '+(zh?'权重 ':'weight ')+d.w+'% · <span class="cn">'+pct(d.s)+'</span> : <span class="us">'+pct(100-d.s)+'</span></span></td></tr>';}
+      var links=r.l.map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+' ↗</a>'}).join(' · ');
+      var share='<span class="sh '+(r.s>=50?'shc':'shu')+'">'+r.s+'</span>';
+      return '<tr><td>'+(zh?r.zh:r.en)+'</td><td class="n cn">'+r.c+'</td><td class="n us">'+r.u+'</td><td class="n">'+share+'</td><td><span class="q q'+r.q+'">'+r.q+'</span></td><td class="src">'+links+'<br>'+(zh?r.sz:r.se)+' · '+r.d+'</td></tr>';
     }).join('');
     document.getElementById('log').innerHTML=LOG.map(function(l){
-      return '<li><b>2026-11-29 · '+(zh?l[1]:l[0])+'</b>'+(zh?l[3]:l[2])+'<span class="why">'+(zh?'原因：'+l[5]:'Why: '+l[4])+'</span></li>';
+      return '<li><b>'+(zh?l[1]:l[0])+'</b>'+(zh?l[3]:l[2])+'<span class="why">'+(zh?'原因：'+l[5]:'Why: '+l[4])+'</span></li>';
     }).join('');
   }
   function setLang(l){
