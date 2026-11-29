@@ -8,6 +8,17 @@
 <meta property="og:title" content="Pacific AI Index">
 <meta property="og:description" content="US vs China AI, measured. Five domains, public sources, open formula.">
 <meta property="og:url" content="https://pacificaiindex.com">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pacificaiindex.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pacific AI Index · US vs China AI, measured">
+<meta name="twitter:description" content="Five domains, public sources, open formula.">
+<meta name="twitter:image" content="https://pacificaiindex.com/og-image.jpg">
+<meta name="twitter:site" content="@PacificAIIndex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
   :root{
     --ink:#0f1b2d; --ink-2:#44506a; --ink-3:#7a849a;
@@ -41,6 +52,20 @@
   .bar{height:12px;border-radius:999px;background:var(--line);margin:14px 0 10px;overflow:hidden;display:flex}
   .bar i{display:block;height:100%}
   .note{font-size:13px;color:var(--ink-3)}
+  .board .row{align-items:center}
+  .score.pending{color:var(--ink-3);opacity:.6}
+  .pending-label{font-size:13px;font-weight:600;color:var(--ink-3);letter-spacing:.04em;text-align:center}
+  .pending-bar{background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 16px)}
+  .actions{display:flex;gap:10px;align-items:center}
+  .follow{font-size:13px;font-weight:600;text-decoration:none;color:var(--paper);background:var(--tide);
+    padding:7px 14px;border-radius:999px;white-space:nowrap}
+  .follow:hover{opacity:.9}
+  @media (max-width:440px){
+    .brand{font-size:12px;letter-spacing:0}
+    .actions{gap:6px}
+    .follow{padding:6px 10px;font-size:12px}
+    .lang button{padding:6px 10px;font-size:12px}
+  }
   section{padding:48px 0;border-bottom:1px solid var(--line)}
   h2{font-family:Georgia,"Songti SC",serif;font-size:28px;margin:0 0 10px}
   .lead{color:var(--ink-2);margin:0 0 24px}
@@ -72,9 +97,12 @@
 <div class="wrap">
   <header class="top">
     <div class="brand">PACIFIC <span>AI</span> INDEX</div>
-    <div class="lang" role="group" aria-label="Language">
-      <button id="b-en" class="on" onclick="setLang('en')">EN</button>
-      <button id="b-zh" onclick="setLang('zh')">中文</button>
+    <div class="actions">
+      <a class="follow" href="https://x.com/PacificAIIndex" rel="noopener" target="_blank"><span data-en>Follow on 𝕏</span><span data-zh>关注 𝕏</span></a>
+      <div class="lang" role="group" aria-label="Language">
+        <button id="b-en" class="on" onclick="setLang('en')">EN</button>
+        <button id="b-zh" onclick="setLang('zh')">中文</button>
+      </div>
     </div>
   </header>
 
@@ -92,13 +120,15 @@
         <span class="us"><span data-en>United States</span><span data-zh>美国</span></span>
       </div>
       <div class="row">
-        <span class="score cn">—</span>
-        <span class="score us">—</span>
+        <span class="score pending">?</span>
+        <span class="pending-label"><span data-en>First reading coming soon</span><span data-zh>首期比分即将发布</span></span>
+        <span class="score pending">?</span>
       </div>
-      <div class="bar"><i style="width:50%;background:var(--cn);opacity:.25"></i><i style="width:50%;background:var(--us);opacity:.25"></i></div>
+      <div class="bar pending-bar"></div>
       <div class="note">
-        <span data-en>First reading coming soon. Methodology is published below before any score.</span>
-        <span data-zh>首期比分即将发布。先公开方法，再公布比分。</span>
+        <span data-en>Methodology first, scores second. The formula below is published before any number.</span>
+        <span data-zh>先公开方法，再公布比分。所有数字都按下方公式计算。</span>
+        <br><span data-en>Last updated: </span><span data-zh>最后更新：</span><time datetime="2026-11-29">2026-11-29</time>
       </div>
     </div>
   </div>
@@ -173,9 +203,9 @@ Displayed as   China 100·T  :  US 100·(1 − T)</span><span data-zh>领域分 
   </section>
 
   <footer>
-    <span data-en>Made by Will · AI News — ex-Beijing fintech, now in Los Angeles.</span>
-    <span data-zh>Will · AI News出品 —— 原北京金融科技人，现居洛杉矶。</span>
-    <br><a href="https://x.com/AIHourlyNews" rel="noopener">X @AIHourlyNews</a> · pacificaiindex.com
+    <span data-en>Made by Will · Pacific AI — ex-Beijing fintech, now in Los Angeles.</span>
+    <span data-zh>Will · Pacific AI 出品 —— 原北京金融科技人，现居洛杉矶。</span>
+    <br><a href="https://x.com/PacificAIIndex" rel="noopener">X @PacificAIIndex</a> · pacificaiindex.com
   </footer>
 </div>
 <script>
