@@ -51,6 +51,7 @@
     .hero{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
     .hero .board{margin:0}
     section .lead,.sub{max-width:720px}
+    #others .lead{max-width:720px}
   }
   .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--tide);font-weight:600}
   h1{font-family:Georgia,"Times New Roman","Songti SC",serif;font-weight:700;font-size:clamp(38px,7vw,64px);line-height:1.05;margin:12px 0 16px}
@@ -216,6 +217,13 @@ Displayed as   China 100·T  :  US 100·(1 − T)</span><span data-zh>越大越�
 展示为   中国 100T : 美国 100(1 − T)</span></div>
   </section>
 
+  <section id="design">
+    <h2><span data-en>Design notes: why it's built this way</span><span data-zh>设计说明：为什么这样算</span></h2>
+    <p class="lead"><span data-en>The choices behind the method, and the reason for each.</span><span data-zh>方法背后的每个取舍，以及理由。</span></p>
+    <div class="grid2" id="log"></div>
+    <p class="note" style="margin-top:14px"><span data-en>Any change to the method after Issue #1 will be logged here with its date and reason.</span><span data-zh>首期发布后的方法变更，将在这里记录日期和原因。</span></p>
+  </section>
+
   <section id="robust">
     <h2><span data-en>How robust is it?</span><span data-zh>结论稳不稳？</span></h2>
     <p class="lead"><span data-en><b>Whatever reasonable weights you pick, the US stays ahead.</b> Weights are a judgement call, so we stress-tested them (China : US).</span><span data-zh><b>无论权重怎么调，美国都保持领先。</b>权重是人定的，所以我们做了压力测试（中国 : 美国）。</span></p>
@@ -266,13 +274,6 @@ Displayed as   China 100·T  :  US 100·(1 − T)</span><span data-zh>越大越�
       <div class="card"><h3><span data-en>Japan · materials &amp; tools</span><span data-zh>日本 · 材料与设备</span></h3>
         <p><span data-en>Photoresists, wafers and chipmaking equipment from Japanese firms are used in most advanced fabs, on both sides of the Pacific.</span><span data-zh>日本企业的光刻胶、晶圆和半导体设备，被太平洋两岸大多数先进晶圆厂使用。</span></p></div>
     </div>
-  </section>
-
-  <section id="design">
-    <h2><span data-en>Design notes: why it's built this way</span><span data-zh>设计说明：为什么这样算</span></h2>
-    <p class="lead"><span data-en>The choices behind the method, and the reason for each.</span><span data-zh>方法背后的每个取舍，以及理由。</span></p>
-    <ul class="log" id="log"></ul>
-    <p class="note" style="margin-top:14px"><span data-en>Any change to the method after Issue #1 will be logged here with its date and reason.</span><span data-zh>首期发布后的方法变更，将在这里记录日期和原因。</span></p>
   </section>
 
   <section id="principles">
@@ -329,6 +330,7 @@ Displayed as   China 100·T  :  US 100·(1 − T)</span><span data-zh>越大越�
   var LOG=[
     ["Models","模型","Capability counts for 60% (Arena + Artificial Analysis); usage and price 20% each.","能力占 60%（Arena + Artificial Analysis），调用量和价格各占 20%。","OpenRouter is one gateway that skews to open models, and any single leaderboard is unstable.","OpenRouter 只是一个网关，偏向开源模型；只看单一榜单也不稳定。"],
     ["Compute","算力","Compares chips that actually ship in volume (in H100-equivalents), plus output and installed base, not launch-day specs.","比较已经量产交付的芯片（换算成 H100 当量），再加上产能和存量，而不是发布会上的参数。","Same rule for both sides; no cherry-picked specs.","双方用同一规则，避免挑选对某一方有利的参数。"],
+    ["Data centers","数据中心","Operational capacity and leading-firm capex count 50% each.","在运容量和头部厂商资本开支各占 50%。","Capacity shows what exists today; capex shows how fast it will grow.","容量反映现有规模，资本开支反映未来增速。"],
     ["Power","电力","Uses added electricity (TWh), not nameplate capacity (GW).","用新增用电量（TWh），不用装机容量（GW）。","1 GW of solar and 1 GW of nuclear produce very different amounts of energy.","1GW 光伏和 1GW 核电的发电量差别很大。"],
     ["Physical AI","物理 AI","Counts humanoid robots and fully driverless robotaxis; excludes industrial robots.","只算人形机器人和全无人驾驶出租车，不含工业机器人。","Industrial robots measure factory automation, not AI capability.","工业机器人衡量的是制造业自动化，不是 AI 能力。"],
     ["Talent & capital","人才与资本","Talent and private investment together count for 15%.","人才和私人投资合计占 15%。","Talent and startup capital drive everything else.","人才和创业资本是其他一切的源头。"]
@@ -349,7 +351,7 @@ Displayed as   China 100·T  :  US 100·(1 − T)</span><span data-zh>越大越�
       return '<tr><td>'+(zh?r.zh:r.en)+'</td><td class="n cn">'+r.c+'</td><td class="n us">'+r.u+'</td><td class="n">'+share+'</td><td><span class="q q'+r.q+'">'+r.q+'</span></td><td class="src">'+links+'<br>'+(zh?r.sz:r.se)+' · '+r.d+'</td></tr>';
     }).join('');
     document.getElementById('log').innerHTML=LOG.map(function(l){
-      return '<li><b>'+(zh?l[1]:l[0])+'</b>'+(zh?l[3]:l[2])+'<span class="why">'+(zh?'原因：'+l[5]:'Why: '+l[4])+'</span></li>';
+      return '<div class="card"><h3>'+(zh?l[1]:l[0])+'</h3><p>'+(zh?l[3]:l[2])+'</p><p class="why" style="margin-top:6px;font-size:13px;color:var(--ink-3)">'+(zh?'原因：'+l[5]:'Why: '+l[4])+'</p></div>';
     }).join('');
   }
   function setLang(l){
