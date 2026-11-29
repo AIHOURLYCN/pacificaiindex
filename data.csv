@@ -7,12 +7,12 @@ Compute,0.20,Best volume-shipping chip (H100-equivalents per chip),0.20,0.5,2.27
 Compute,0.20,Annual AI compute output of national leader (Nvidia=100),0.30,4,100,higher_better,0.038,B,"Epoch AI: Huawei <4% of Nvidia in 2026 (upper bound; excludes Cambricon, AMD etc.)",2026-09
 Compute,0.20,Cumulative AI compute share since 2022 (%; public data),0.50,9.6,72.2,higher_better,0.117,B,"Epoch AI chip imports data",2026-Q2
 Compute,0.20,Cumulative AI compute share incl. smuggling estimate (% ; alternative to row above),,14.4,72.2,higher_better,0.166,C,"Epoch AI smuggling median 660k H100e (90% CI 290k-1.6M) ~1/3 of China total; public x1.5",2025-12
-Data centers,0.15,Operational data center capacity (GW),0.50,24,56,higher_better,0.300,B,"SemiAnalysis: China delivered today vs US end-2026 projection; total capacity not AI-only",2026-10
+Data centers,0.15,Operational data center capacity (GW),0.50,24,56,higher_better,0.300,B,"SemiAnalysis China datacenter model (China 24GW+ end-2026); US 56GW end-2026 via FT reporting; total capacity not AI-only",2026-10
 Data centers,0.15,Capex of leading firms ($bn),0.50,104,730,higher_better,0.125,B,"US big four 2026 guidance after Q3 ~$720-740bn; China: Tencent Q3 RMB81.4bn and Alibaba Q3 RMB50.5bn annualised x4 plus ByteDance budget >RMB200bn at 7.1",2026-Q3
 Power,0.15,Added electricity demand (TWh),0.60,503,131,higher_better,0.793,A,"Ember Global Electricity Review 2026",2025
 Power,0.15,Data center power price (US cents/kWh),0.40,3,8,lower_better,0.727,C,"WSJ: China long-term PPAs ~3c (NEA) vs northern Virginia 7-9c (Site Selection Group); midpoint 8",2026
 Physical AI,0.10,Humanoid robot shipments (units; US = all non-Chinese vendors upper bound),0.30,18500,600,higher_better,0.969,B,"Smart Analytics Global: 19.1k global, Chinese vendors >97% (via TechNode)",2026-H1
 Physical AI,0.10,Cumulative fully driverless miles (millions; no safety driver),0.35,149,300,higher_better,0.332,B,"Baidu Q2: >240M km; Alphabet Q3: Waymo >300M miles; leaders only",2026-Q2/Q3
-Physical AI,0.10,Fully driverless rides per week (10k),0.35,7.7,50,higher_better,0.133,B,"Apollo Go Q2 ~1M rides / 13 weeks (Q1 was 3.2M; Q3 not disclosed); Waymo >500k/week",2026-Q2
-Talent & capital,0.15,Elite AI researchers by workplace (% of NeurIPS 2025 authors),0.50,40.6,34.2,higher_better,0.543,A,"Carnegie China, AI Talent v3.0 (n~10,280)",2025
+Physical AI,0.10,Fully driverless rides per week (10k),0.35,7.7,50,higher_better,0.133,B,"Apollo Go Q2 ~1M rides / 13 weeks (Q1 was 3.2M; Q2 hit by temporary city regulatory pauses; Q3 not disclosed); Waymo >500k/week",2026-Q2
+Talent & capital,0.15,Elite AI researchers by workplace (% of NeurIPS 2025 authors),0.50,40.6,34.2,higher_better,0.543,A,"Carnegie China, AI Talent v3.0; NeurIPS 2025 authors with full career histories (~40% of authors)",2025
 Talent & capital,0.15,Private AI investment ($bn),0.50,12.4,285.9,higher_better,0.042,A,"Stanford AI Index 2026; understates China (excludes government guidance funds)",2025
