@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pacific AI Index · US vs China AI, measured</title>
+<meta name="description" content="Pacific AI Index: a transparent, formula-based comparison of US and China AI strength across models, compute, data centers, power and robotics.">
+<meta property="og:title" content="Pacific AI Index">
+<meta property="og:description" content="US vs China AI, measured. Five domains, public sources, open formula.">
+<meta property="og:url" content="https://pacificaiindex.com">
+<style>
+  :root{
+    --ink:#0f1b2d; --ink-2:#44506a; --ink-3:#7a849a;
+    --paper:#f6f4ef; --card:#ffffff; --line:#e3dfd6;
+    --cn:#c8402f; --us:#2457b8; --tide:#0e6f78;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#e9ecf2; --ink-2:#b4bccb; --ink-3:#8590a6;
+      --paper:#0d1522; --card:#141f30; --line:#25334a;
+      --cn:#e36a59; --us:#6b98ee; --tide:#4fb6bf; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:16px/1.65 "Inter","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px}
+  header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+  .brand{font-weight:700;letter-spacing:.02em;font-size:15px}
+  .brand span{color:var(--tide)}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .lang button{background:none;border:0;padding:6px 14px;font:inherit;font-size:13px;color:var(--ink-2);cursor:pointer}
+  .lang button.on{background:var(--ink);color:var(--paper)}
+  .hero{padding:56px 0 36px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--tide);font-weight:600}
+  h1{font-family:Georgia,"Times New Roman","Songti SC",serif;font-weight:700;font-size:clamp(38px,7vw,64px);line-height:1.05;margin:12px 0 16px}
+  .sub{font-size:19px;color:var(--ink-2);max-width:620px}
+  .board{margin:36px 0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .board .row{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+  .board .cn{color:var(--cn)} .board .us{color:var(--us)}
+  .score{font-family:Georgia,serif;font-size:44px}
+  .bar{height:12px;border-radius:999px;background:var(--line);margin:14px 0 10px;overflow:hidden;display:flex}
+  .bar i{display:block;height:100%}
+  .note{font-size:13px;color:var(--ink-3)}
+  section{padding:48px 0;border-bottom:1px solid var(--line)}
+  h2{font-family:Georgia,"Songti SC",serif;font-size:28px;margin:0 0 10px}
+  .lead{color:var(--ink-2);margin:0 0 24px}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+  td.w{font-weight:700;white-space:nowrap}
+  .wbar{display:inline-block;height:6px;border-radius:3px;background:var(--tide);vertical-align:middle;margin-left:8px}
+  .formula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tide);border-radius:10px;
+    padding:16px 18px;margin:14px 0;font:14px/1.8 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h3{margin:0 0 6px;font-size:16px}
+  .card p{margin:0;color:var(--ink-2);font-size:15px}
+  tbody td:first-child{white-space:nowrap;font-weight:600}
+  @media (max-width:600px){
+    .wbar{display:none}
+    th,td{padding:10px 6px}
+    .formula{white-space:pre-wrap;font-size:13px}
+  }
+  footer{padding:36px 0 60px;color:var(--ink-3);font-size:14px}
+  footer a{color:var(--tide)}
+  [data-zh]{display:none}
+  body.zh [data-en]{display:none}
+  body.zh [data-zh]{display:revert}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">PACIFIC <span>AI</span> INDEX</div>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="b-en" class="on" onclick="setLang('en')">EN</button>
+      <button id="b-zh" onclick="setLang('zh')">中文</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="eyebrow"><span data-en>US vs China AI, measured</span><span data-zh>中美 AI 实力对比</span></div>
+    <h1><span data-en>Pacific AI Index</span><span data-zh>太平洋 AI 指数</span></h1>
+    <p class="sub">
+      <span data-en>One number for the AI race across the Pacific. Five domains, public sources, and a formula anyone can check.</span>
+      <span data-zh>用一个数字看懂太平洋两岸的 AI 竞赛。五个领域、公开数据、人人可验证的公式。</span>
+    </p>
+
+    <div class="board" aria-label="Latest reading">
+      <div class="row">
+        <span class="cn"><span data-en>China</span><span data-zh>中国</span></span>
+        <span class="us"><span data-en>United States</span><span data-zh>美国</span></span>
+      </div>
+      <div class="row">
+        <span class="score cn">—</span>
+        <span class="score us">—</span>
+      </div>
+      <div class="bar"><i style="width:50%;background:var(--cn);opacity:.25"></i><i style="width:50%;background:var(--us);opacity:.25"></i></div>
+      <div class="note">
+        <span data-en>First reading coming soon. Methodology is published below before any score.</span>
+        <span data-zh>首期比分即将发布。先公开方法，再公布比分。</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="domains">
+    <h2><span data-en>Five domains</span><span data-zh>五个领域</span></h2>
+    <p class="lead"><span data-en>Weights are fixed for at least one year, so no score can be tuned after the fact.</span><span data-zh>权重至少一年不变，避免为了某个结果调整参数。</span></p>
+    <table>
+      <thead><tr>
+        <th><span data-en>Domain</span><span data-zh>领域</span></th>
+        <th><span data-en>Weight</span><span data-zh>权重</span></th>
+        <th><span data-en>Indicators</span><span data-zh>指标</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><td><span data-en>Models</span><span data-zh>模型</span></td><td class="w">30%<span class="wbar" style="width:60px"></span></td>
+          <td><span data-en>Top leaderboard Elo (LMArena), usage share (OpenRouter), API price</span><span data-zh>排行榜最强模型 Elo（LMArena）、调用量占比（OpenRouter）、API 价格</span></td></tr>
+        <tr><td><span data-en>Compute hardware</span><span data-zh>算力硬件</span></td><td class="w">25%<span class="wbar" style="width:50px"></span></td>
+          <td><span data-en>Best accelerator performance, HBM bandwidth, advanced-chip capacity</span><span data-zh>最强芯片算力、HBM 带宽、先进芯片产能</span></td></tr>
+        <tr><td><span data-en>Data centers</span><span data-zh>数据中心</span></td><td class="w">20%<span class="wbar" style="width:40px"></span></td>
+          <td><span data-en>Installed AI compute (GW), hyperscaler capex</span><span data-zh>AI 算力装机（GW）、头部厂商资本开支</span></td></tr>
+        <tr><td><span data-en>Power</span><span data-zh>电力</span></td><td class="w">15%<span class="wbar" style="width:30px"></span></td>
+          <td><span data-en>New generation capacity added, industrial electricity price</span><span data-zh>年新增发电装机、工业电价</span></td></tr>
+        <tr><td><span data-en>Robotics</span><span data-zh>机器人</span></td><td class="w">10%<span class="wbar" style="width:20px"></span></td>
+          <td><span data-en>Humanoid shipments and price, industrial robot installations</span><span data-zh>人形机器人出货量与售价、工业机器人装机量</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="formula">
+    <h2><span data-en>The formula</span><span data-zh>计算公式</span></h2>
+    <p class="lead"><span data-en>Each indicator becomes China's share on a 0–1 scale, where 0.5 means parity.</span><span data-zh>每个指标先换算成中国的得分（0～1），0.5 代表持平。</span></p>
+<div class="formula"><span data-en>Higher is better (compute, capacity, shipments):  s = CN / (CN + US)
+Lower is better (price, electricity cost):        s = US / (CN + US)
+Leaderboard Elo:                                  s = 1 / (1 + 10^((US − CN) / 400))</span><span data-zh>越大越好（算力、装机、出货）：  s = 中国 ÷ (中国 + 美国)
+越小越好（价格、电价）：        s = 美国 ÷ (中国 + 美国)
+排行榜 Elo 分：                 s = 1 ÷ (1 + 10^((美国 − 中国) ÷ 400))</span></div>
+<div class="formula"><span data-en>Domain score   D = Σ (indicator weight × s)
+Index          T = Σ (domain weight × D)
+Displayed as   China 100·T  :  US 100·(1 − T)</span><span data-zh>领域分   D = Σ（指标权重 × s）
+总分     T = Σ（领域权重 × D）
+展示为   中国 100T : 美国 100(1 − T)</span></div>
+  </section>
+
+  <section id="cadence">
+    <h2><span data-en>Monthly index, weekly scoreboard</span><span data-zh>月度指数 + 每周比分</span></h2>
+    <div class="grid">
+      <div class="card"><h3><span data-en>Monthly: Pacific AI Index</span><span data-zh>每月：太平洋 AI 指数</span></h3>
+        <p><span data-en>Measures accumulated strength from public data, updated as sources update.</span><span data-zh>衡量存量实力，按数据来源的更新节奏重新计算。</span></p></div>
+      <div class="card"><h3><span data-en>Weekly: US–China AI Scoreboard</span><span data-zh>每周：中美 AI 比分</span></h3>
+        <p><span data-en>Scores the week's progress: major breakthrough 3, important deal or policy 2, routine progress 1. The higher side wins each domain; a gap of 1 or less is a draw.</span><span data-zh>衡量本周进展：重大突破 3 分，重要融资、订单或政策 2 分，一般进展 1 分。每个领域分高者得 1 分，分差 ≤ 1 算平局。</span></p></div>
+    </div>
+  </section>
+
+  <section id="uncertainty">
+    <h2><span data-en>What we can't see</span><span data-zh>看不见的部分</span></h2>
+    <p class="lead"><span data-en>Advanced chips that reach China outside official channels have no public count. Research groups publish estimates with wide ranges.</span><span data-zh>通过非官方渠道进入中国的高端芯片没有公开数据，研究机构给出的估算范围很大。</span></p>
+    <div class="grid">
+      <div class="card"><h3><span data-en>Compute as a range</span><span data-zh>算力按区间计算</span></h3>
+        <p><span data-en>Compute is scored twice — public data only, and public data plus a published smuggling estimate (median) — and the index is shown as a range.</span><span data-zh>算力指标算两次：只用公开数据，以及加上研究机构估算的走私算力（中位数），总分以区间展示。</span></p></div>
+      <div class="card"><h3><span data-en>Outputs carry weight</span><span data-zh>重视产出型指标</span></h3>
+        <p><span data-en>Model performance and usage already reflect whatever chips were used, which is why Models carries the largest weight.</span><span data-zh>模型表现和调用量已经包含了所用芯片的效果，所以模型领域权重最高。</span></p></div>
+    </div>
+  </section>
+
+  <section id="principles">
+    <h2><span data-en>Principles</span><span data-zh>原则</span></h2>
+    <div class="grid">
+      <div class="card"><h3><span data-en>Every number sourced</span><span data-zh>每个数字有来源</span></h3><p><span data-en>Source and date for each figure; estimates are labeled as estimates.</span><span data-zh>每个数字标注来源和日期，估算值明确标注。</span></p></div>
+      <div class="card"><h3><span data-en>Numbers, not verdicts</span><span data-zh>只给数字，不下结论</span></h3><p><span data-en>No "crushing" or "total defeat". Readers judge for themselves.</span><span data-zh>不用“碾压”“完败”这类词，让读者自己判断。</span></p></div>
+      <div class="card"><h3><span data-en>Open to challenge</span><span data-zh>欢迎挑错</span></h3><p><span data-en>Spot a better source or an error? Tell us on X and we'll correct it publicly.</span><span data-zh>发现更好的数据或错误，欢迎在 X 上指出，我们会公开更正。</span></p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span data-en>Made by Will · AI Hourly — ex-Beijing fintech, now in Los Angeles.</span>
+    <span data-zh>加州 Will · AI 时报出品 —— 原北京金融科技人，现居洛杉矶。</span>
+    <br><a href="https://x.com/AIHourlyNews" rel="noopener">X @AIHourlyNews</a> · pacificaiindex.com
+  </footer>
+</div>
+<script>
+  function setLang(l){
+    document.body.classList.toggle('zh', l==='zh');
+    document.documentElement.lang = l==='zh' ? 'zh-CN' : 'en';
+    document.getElementById('b-en').classList.toggle('on', l==='en');
+    document.getElementById('b-zh').classList.toggle('on', l==='zh');
+    try{ localStorage.setItem('pai-lang', l) }catch(e){}
+  }
+  (function(){
+    var l=null; try{ l=localStorage.getItem('pai-lang') }catch(e){}
+    if(!l && (navigator.language||'').toLowerCase().indexOf('zh')===0) l='zh';
+    if(l) setLang(l);
+  })();
+</script>
+</body>
+</html>
